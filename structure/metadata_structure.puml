@@ -1,0 +1,521 @@
+@startuml islandora_vra_core_data_model
+
+
+' ================================
+' CONTENT TYPES
+' ================================
+
+class Record {
+  +RecordType
+  titles Title [1..1]
+  id : Text (plain) [1] -- handle
+  refid : Text (plain) [1] -- 
+  sources : Source [1]
+  works_types : WorkType
+  agents : Agent [0..*]
+  cultural_contexts : CulturalContext [0..*]
+  dates : Date [0..*]
+  descriptions : Description [0..*]
+  inscriptions : Inscription [0..*]
+  locations: Location [0..*]
+  material description :
+  materials : Material
+  measurements display : -- generovaný
+  measurements : Measurements -- viz A3D
+  relations : Relation
+  +collection_relations : Collection
+  rights : Rights
+  state_editions : StateEdition
+  style_periods : StylePeriod
+  subjects : Subject
+  techniques : Technique
+  textrefs : TEXTREF
+}
+
+' ADMINISTRATIVE ENTITIES
+
+' use from ArchaeoData/Herbaria?
+class Documentation
+
+' use from ArchaeoData
+class Contracts
+
+' ================================
+' Record Types
+' ================================
+class Collection <<RECORD>>
+class Image <<RECORD>>
+class Work <<RECORD>>
+class Media 
+
+Media "*" -> "1" Image
+
+' ================================
+' VOCABULARY ENTITIES
+' ================================
+
+' Agent functional component?
+class Agent <<VOCABULARY>> {
+  name : Name [1..*]
+  culture : Text (plain)
+  dates : DateType
+  role : AgentRole
+  attribution : Text (plain)
+}
+
+' Geolocation functional component?
+class Location <<VOCABULARY>> {
+  name : string
+  geo_coordinates : string
+  place_type : string
+}
+
+class Material <<VOCABULARY>> {
+  display: Text (plain)
+  name : string
+}
+
+class Technique <<VOCABULARY>> {
+  term : string
+}
+
+' The name of the culture, people (ethnonym), or adjectival form of a country name from which a Work, Collection, or Image originates, or the cultural context with which the Work, Collection, or Image has been associated. 
+'SDU nebude pouzivat
+class CulturalContext <<VOCABULARY>> {
+  term : Text (plain)
+  vocab
+  refid
+}
+
+class Rights <<VOCABULARY>> {
+  rights_display : string
+  type : RightsStatusType
+  license : string
+  notes
+  rightsHolder : string
+  +link
+  +license
+}
+
+' Bibliographic functional component?
+class Source <<VOCABULARY>> {
+ display
+ name -- MLA citation
+ type
+ rfid 
+ rfid type
+ Literature LiteratureZotero
+ +href -- zotero import
+}
+
+
+
+
+' ================================
+' SUPPORTING ENTITIES
+' ================================
+
+class Title <<ENTITY>> {
+  type : select list
+  vocab : select list
+  refid : Text (plain)
+  value : Text (plain)
+  pref Bool
+  source : Source
+  lang : Language
+}
+
+Title --> TitleType
+
+class Date <<ENTITY>> {
+  display name : Text (plain)
+  type : DateType
+  earliest_date : EDTF
+  earliest_date_circa : Bool
+  latest_date : EDTF
+  latest_date_circa : Bool
+  source : Source
+  href : Link
+}
+
+Date --> DateType
+
+class Description <<ENTITY>>  {
+  description : Text (plain, long)
+  source : Source
+  lang : Language
+}
+
+class Inscription <<ENTITY>> {
+  display : Text (plain, long)
+  author : text, refid, vocab
+  position : Text (plain, short)
+  text : Text (plain, long)
+  textType : InscriptionTextType
+  lang : Language
+}
+
+Inscription --> InscriptionTextType
+
+class Location <<VOCABULARY>> {
+  type : LocationType
+  name
+  NameType : LocationNameType
+  refid 
+  refid type
+}
+
+Location --> LocationType
+Location --> LocationNameType
+
+'bylo by mozne fulltxtove indexovat stranku na kterou odkaz ukazuje?
+class Relation <<SUPPORTING>> {
+  display text
+  typerelids
+  href
+}
+
+class StateEdition <<SUPPORTING>> {
+  display
+  type  StateEditionType
+  count 
+  source 
+  name 
+  description
+}
+
+StateEdition --> StateEditionType
+
+'SDU nebude pouzivat
+class StylePeriod <<VOCABULARY>> {
+  name
+  vocab
+  rfid
+}
+
+' icon class
+class Subject <<VOCABULARY>> {
+  type
+  term name
+  vocab
+  rfid
+}
+
+'AAT
+class Technique <<VOCABULARY>> {
+  vocab
+  rfid
+}
+
+' identifikatory obrazku nebo dila v jinych systemech (inventarni cislo, odkaz do katalogu)
+class TextRef <<ENTITY>> {
+  name
+  name_type : TextrefNameType
+  refid
+  refid_type : TextrefRefidType
+  refid_href : Link
+}
+
+TextRef --> TextrefNameType
+TextRef --> TextrefRefidType
+
+
+' =========================
+' Controlled Values
+' =========================
+
+class WorkType <<LIST>>
+
+class RecordType <<LIST>>
+
+class Language <<LIST>>
+
+class FormatType <<LIST>>
+
+' =========================
+' VRA Core Controlled Values
+' =========================
+
+enum AgentDateType <<LIST>> {
+  activity
+  life
+  other
+}
+
+enum AgentNameType <<LIST>> {
+  personal
+  corporate
+  family
+  other
+}
+
+enum DateType <<LIST>> {
+  alteration
+  broadcast
+  bulk
+  commission
+  creation
+  design
+  destruction
+  discovery
+  exhibition
+  inclusive
+  performance
+  publication
+  restoration
+  view
+  other
+}
+
+enum InscriptionTextType <<LIST>> {
+  signature
+  mark
+  caption
+  date
+  text
+  translation
+  other
+}
+
+enum LocationType <<LIST>> {
+  creation
+  discovery
+  exhibition
+  formerOwner
+  formerRepository
+  formerSite
+  installation
+  intended
+  owner
+  performance
+  publication
+  repository
+  site
+  other
+}
+
+enum LocationNameType <<LIST>> {
+  corporate
+  geographic
+  personal
+  other
+}
+
+enum LocationRefidType <<LIST>> {
+  accession
+  barcode
+  shelfList
+  other
+}
+
+enum MaterialType <<LIST>> {
+  medium
+  support
+  other
+}
+
+enum MeasurementsType <<LIST>> {
+  area
+  base
+  bitDepth
+  circumference
+  count
+  depth
+  diameter
+  distanceBetween
+  duration
+  fileSize
+  height
+  length
+  resolution
+  runningTime
+  scale
+  size
+  target
+  weight
+  width
+  other
+}
+
+enum RelationType <<LIST>> {
+  cartoonFor
+  cartoonIs
+  componentOf
+  componentIs
+  copyAfter
+  copyIs
+  counterProofFor
+  counterProofIs
+  depicts
+  depictedIn
+  derivedFrom / link digital image to physical
+  sourceFor
+  designedFor
+  contextIs
+  exhibitedAt
+  venueFor
+  facsimileOf
+  facsimileIs
+  formerlyPartOf
+  formerlyLargerContextFor
+  imageOf
+  imageIs
+  mateOf
+  modelFor
+  modelIs
+  partOf
+  largerContextFor
+  partnerInSetWith
+  pendantOf
+  planFor
+  planIs
+  preparatoryFor
+  basedOn
+  printingPlateFor
+  printingPlateIs
+  prototypeFor
+  prototypeIs
+  relatedTo
+  reliefFor
+  impressionIs
+  replicaOf
+  replicaIs
+  studyFor
+  studyIs
+  versionOf
+  versionIs
+}
+
+enum RightsStatusType <<LIST>> {
+  copyrighted
+  publicDomain
+  undetermined
+  other
+}
+
+enum SourceNameType <<LIST>> {
+  book
+  donor
+  electronic
+  serial
+  vendor
+  other
+}
+
+enum SourceRefidType <<LIST>> {
+  citation
+  ISBN
+  ISSN
+  openURL
+  URI
+  vendor
+  other
+  DOI // added by me
+}
+
+enum StateEditionType <<LIST>> {
+  edition
+  impression
+  state
+  other
+}
+
+enum SubjectTermType <<LIST>> {
+  conceptTopic
+  descriptiveTopic
+  iconographicTopic
+  otherTopic
+  builtworkPlace
+  geographicPlace
+  otherPlace
+  corporateName
+  familyName
+  personalName
+  scientificName
+  otherName
+}
+
+enum TextrefNameType <<LIST>> {
+  book
+  catalog
+  corpus
+  electronic
+  serial
+  other
+}
+
+enum TextrefRefidType <<LIST>> {
+  citation
+  ISBN
+  ISSN
+  openURL
+  URI
+  vendor
+  other
+}
+
+' SDU nebudou popisovat
+enum TitleType <<LIST>> {
+  brandName
+  cited
+  creator
+  descriptive
+  former
+  generalView
+  inscribed
+  owner
+  partialView
+  popular
+  repository
+  translated
+  other
+}
+
+
+' ================================
+' RELATIONSHIPS
+' ================================
+Collection "1" --> "*" Work
+Collection "1" --> "*" Image
+
+Work "1" --> "*" Image
+Image "1" --> "*" Work
+
+Record  --> Agent
+Record --> CulturalContext
+Record --> Date
+Record --> Description
+Record --> Inscription
+Record --> Location
+Record  --> Material
+Record --> Measurements
+Record --> Relation
+Record --> Rights
+Record --> Source
+Record --> StateEdition
+Record --> StylePeriod
+Record --> Subject
+Record --> Technique
+Record --> TextRef
+Record --> Title
+Record --> WorkType
+
+' ================================
+' DISPLAY SETTINGS
+' ================================
+
+skinparam classAttributeIconSize 0
+hide circle
+'skinparam linetype ortho
+skinparam padding 5
+
+' # hides entity fields
+hide members
+
+' # hides supporting data types
+hide <<SUPPORTING>>
+
+' # hides select lists
+hide <<LIST>>
+
+@enduml

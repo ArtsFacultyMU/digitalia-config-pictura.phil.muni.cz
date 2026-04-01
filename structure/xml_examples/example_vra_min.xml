@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vra xmlns="http://www.vraweb.org/vracore4.htm" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.vraweb.org/vracore4.htm https://www.loc.gov/standards/vracore/vra-strict.xsd">
+   <work id="w_30" source="Core 4 Sample Database (VCat)" refid="30">
+      <agentSet>
+         <display>Robert Remsen Vickrey (American illustrator, born 1926)</display>
+         <notes/>
+         <agent>
+            <name vocab="ULAN" refid="500021398" type="personal">Vickrey, Robert Remsen</name>
+            <dates type="life">
+               <earliestDate>1926</earliestDate>
+               <latestDate>9999</latestDate>
+            </dates>
+            <culture>American</culture>
+            <role>illustrator</role>
+         </agent>
+      </agentSet>
+      <dateSet>
+         <display>1966 (creation)</display>
+         <notes>Used on the cover of Time magazine (with additional graphics), October 14, 1966</notes>
+         <date type="creation">
+            <earliestDate>1966</earliestDate>
+            <latestDate>1966</latestDate>
+         </date>
+      </dateSet>
+      <locationSet>
+         <display>National Portrait Gallery [Smithsonian Institution] (Washington, District of Columbia, United States) NPG.78.TC319 </display>
+         <notes>Gift of Time Magazine, acquired 1978</notes>
+         <location type="repository">
+            <name type="geographic" vocab="GAO" refid="" extent="organization">National Portrait Gallery [Smithsonian Institution]</name>
+            <name type="geographic" vocab="TGN" refid="7013962" extent="inhabited place">Washington</name>
+            <name type="geographic" vocab="TGN" refid="7015717" extent="department; district">District of Columbia</name>
+            <name type="geographic" vocab="TGN" refid="7012149" extent="nation">United States</name>
+            <name type="geographic" vocab="TGN" refid="1000001" extent="continent">North and Central America</name>
+            <refid type="accession">NPG.78.TC319 </refid>
+         </location>
+      </locationSet>
+      <titleSet>
+         <display>Walter Cronkite</display>
+         <title type="cited" pref="true" xml:lang="en">Walter Cronkite</title>
+         <title type="descriptive" pref="false" xml:lang="en">Portrait of Walter Cronkite</title>
+      </titleSet>
+      <worktypeSet>
+         <display>illustrations (layout features); paintings (visual works); watercolors (paintings)</display>
+         <worktype vocab="AAT" refid="300078925">watercolor (painting)</worktype>
+         <worktype vocab="AAT" refid="300015578">illustration (layout feature)</worktype>
+      </worktypeSet>
+   </work>
+   <image id="i_133" href="http://www.core.vraweb.org/examples/html/example031_full.html" refid="133" source="VRA Core Oversight Committee, Core 4 Sample Records">
+      <relationSet>
+         <relation type="imageOf" refid="30" source="Core 4 Sample Database (VCat)"/>
+      </relationSet>
+      <titleSet>
+         <display>Overall view of portrait and its use as a Time magazine cover illustration (October 14, 1966 issue)</display>
+         <title type="generalView">Overall view of portrait and its use as a Time magazine cover illustration (October 14, 1966 issue)</title>
+      </titleSet>
+      <worktypeSet>
+         <display>digital image</display>
+         <notes/>
+         <worktype/>
+      </worktypeSet>
+   </image>
+</vra>

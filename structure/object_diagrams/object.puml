@@ -1,0 +1,56 @@
+@startuml object_diagran
+
+object SDUCollection 
+
+object DiathekaCollection
+
+object DigitizedImage1 {
+  name: a001.jpg
+}
+
+object Photograph1 {
+  location: kr. č. 1
+}
+
+object DigitizedImage2 {
+  name: a002.jpg
+}
+
+object Photograph2 {
+    location: kr. č. 1
+}
+
+object Work1 {
+  artist: Matyáš Bernard Braun - dílna
+  location: zámek Teplice
+  subject: Herkules s nemejským lvem; Mars
+}
+
+object Work2 {
+  date: 1592-1609
+  location: Kostel Všech svatých
+  location: kazatelna
+}
+
+DiathekaCollection -up-> SDUCollection : is part of
+
+Photograph1 -up-> DiathekaCollection : is part of
+
+Photograph2 -up-> DiathekaCollection : is part of
+
+DigitizedImage1 -up-> Photograph1 : is derived from
+
+DigitizedImage2 -up-> Photograph2 : is derived from
+
+Photograph1 -up-> Work1 : has subject
+
+Photograph2 -up-> Work2 : has subject
+
+'object Work3
+
+'PhysicalImage1 -up-> Work3
+
+'PhysicalImage2 -up-> Work3
+
+
+@enduml
